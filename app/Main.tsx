@@ -57,12 +57,12 @@ export default function Home({ posts }) {
             return (
               <li key={slug} className="py-6">
                 {hasThumbnail ? (
-                  <article className="flex flex-wrap items-center gap-6">
-                    <div className="w-36 shrink-0 sm:w-48">
-                      <time dateTime={date} className="meta pt-1.5 block">
-                        {formatDate(date, siteMetadata.locale)}
-                      </time>
-                      <Link href={`/blog/${slug}`} className="mt-2 block">
+                  <article>
+                    <time dateTime={date} className="meta pt-1.5 block">
+                      {formatDate(date, siteMetadata.locale)}
+                    </time>
+                    <div className="mt-2 flex flex-wrap items-center gap-6">
+                      <Link href={`/blog/${slug}`} className="block shrink-0">
                         <Image
                           src={thumbnail}
                           alt={title}
@@ -72,17 +72,17 @@ export default function Home({ posts }) {
                           className="h-24 w-36 rounded-lg object-cover sm:h-32 sm:w-48"
                         />
                       </Link>
-                    </div>
-                    <div className="min-w-56 flex-1">
-                      <h3 className="font-serif text-xl leading-snug">
-                        <Link
-                          href={`/blog/${slug}`}
-                          className="hover:text-accent-strong transition-colors"
-                        >
-                          {title}
-                        </Link>
-                      </h3>
-                      {summary && <p className="text-muted mt-1.5">{summary}</p>}
+                      <div className="min-w-56 flex-1">
+                        <h3 className="font-serif text-xl leading-snug">
+                          <Link
+                            href={`/blog/${slug}`}
+                            className="hover:text-accent-strong transition-colors"
+                          >
+                            {title}
+                          </Link>
+                        </h3>
+                        {summary && <p className="text-muted mt-1.5">{summary}</p>}
+                      </div>
                     </div>
                   </article>
                 ) : (

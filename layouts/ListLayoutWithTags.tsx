@@ -136,12 +136,12 @@ export default function ListLayoutWithTags({
           return (
             <li key={path} className="py-7 first:pt-0">
               {hasThumbnail ? (
-                <article className="flex flex-wrap items-center gap-6">
-                  <div className="w-36 shrink-0 sm:w-48">
-                    <time dateTime={date} suppressHydrationWarning className="meta pt-1.5 block">
-                      {formatDate(date, siteMetadata.locale)}
-                    </time>
-                    <Link href={`/${path}`} className="mt-2 block">
+                <article>
+                  <time dateTime={date} suppressHydrationWarning className="meta pt-1.5 block">
+                    {formatDate(date, siteMetadata.locale)}
+                  </time>
+                  <div className="mt-2 flex flex-wrap items-center gap-6">
+                    <Link href={`/${path}`} className="block shrink-0">
                       <Image
                         src={thumbnail}
                         alt={title}
@@ -151,21 +151,21 @@ export default function ListLayoutWithTags({
                         className="h-24 w-36 rounded-lg object-cover sm:h-32 sm:w-48"
                       />
                     </Link>
-                  </div>
-                  <div className="min-w-56 flex-1">
-                    <h2 className="font-serif text-2xl leading-snug">
-                      <Link href={`/${path}`} className="hover:text-accent-strong transition-colors">
-                        {title}
-                      </Link>
-                    </h2>
-                    {summary && <p className="text-muted mt-2">{summary}</p>}
-                    {tags && tags.length > 0 && (
-                      <div className="mt-2 flex flex-wrap">
-                        {tags.map((tag) => (
-                          <Tag key={tag} text={tag} />
-                        ))}
-                      </div>
-                    )}
+                    <div className="min-w-56 flex-1">
+                      <h2 className="font-serif text-2xl leading-snug">
+                        <Link href={`/${path}`} className="hover:text-accent-strong transition-colors">
+                          {title}
+                        </Link>
+                      </h2>
+                      {summary && <p className="text-muted mt-2">{summary}</p>}
+                      {tags && tags.length > 0 && (
+                        <div className="mt-2 flex flex-wrap">
+                          {tags.map((tag) => (
+                            <Tag key={tag} text={tag} />
+                          ))}
+                        </div>
+                      )}
+                    </div>
                   </div>
                 </article>
               ) : (
