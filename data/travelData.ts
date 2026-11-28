@@ -705,6 +705,17 @@ const travelData: TravelLocation[] = [
         isCurrent: false,
         type: "City"
     },
+    {
+        title: 'Hornvík, Hornstrandir, Iceland',
+        description: '',
+        date: 'July 2026',
+        lat: 66.4449,
+        lng: -22.4837,
+        slug: 'hornvik',
+        imgSrc: '/static/images/travel/hornvik.jpg',
+        isCurrent: false,
+        type: "Other"
+    },
 ]
 
 export default travelData
